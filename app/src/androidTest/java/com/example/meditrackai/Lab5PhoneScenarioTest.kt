@@ -24,6 +24,7 @@ import com.example.meditrackai.ui.SymptomViewModel
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
+import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.*
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
@@ -222,6 +223,62 @@ class Lab5PhoneScenarioTest {
         assertEquals(2, api.realCalls)
     }
 
+    @Test fun lab2SixRequiredScenariosOnCurrentVersion() = scenario("ЛР2 • додаткова перевірка 20.10.2026") {
+        send("")
+        compose.waitUntil(10000) { vm.uiState.value is SymptomUiState.Error }
+        assertEquals(SymptomUiState.Error(com.example.meditrackai.domain.symptoms.SymptomError.INVALID_INPUT), vm.uiState.value)
+        assertEquals(0, api.realCalls)
+
+        api.failNext = true
+        send("Після довгої прогулянки трохи втомився, інших скарг немає.")
+        compose.waitUntil(10000) { vm.uiState.value is SymptomUiState.Error }
+        assertEquals(SymptomUiState.Error(com.example.meditrackai.domain.symptoms.SymptomError.NETWORK), vm.uiState.value)
+        compose.onNodeWithText("Спробувати ще раз").performScrollTo().assertIsDisplayed()
+        assertTrue(vm.historyState.value.isEmpty())
+        api.gate = CompletableDeferred()
+        compose.onNodeWithText("Спробувати ще раз").performClick()
+        compose.onNodeWithText("Скасувати аналіз").performScrollTo().assertIsDisplayed()
+        assertEquals(SymptomUiState.Loading, vm.uiState.value)
+        api.gate?.complete(Unit)
+        api.gate = null
+        waitForSuccess(1)
+        val first = vm.uiState.value as SymptomUiState.Success
+        assertEquals("загальне нездужання", first.result.category)
+        compose.onAllNodesWithText(first.result.explanation)[0].performScrollTo().assertIsDisplayed()
+
+        api.errorStatus = 503
+        send("Синтетичний опис для помилки AI")
+        compose.waitUntil(10000) { vm.uiState.value is SymptomUiState.Error }
+        assertEquals(SymptomUiState.Error(com.example.meditrackai.domain.symptoms.SymptomError.SERVER), vm.uiState.value)
+        compose.onNodeWithText("Спробувати ще раз").performScrollTo().assertIsDisplayed()
+        assertEquals(1, vm.historyState.value.size)
+
+        api.malformedNext = true
+        send("Синтетичний опис для неправильного JSON")
+        compose.waitUntil(10000) { vm.uiState.value is SymptomUiState.Error }
+        val malformedError = vm.uiState.value as SymptomUiState.Error
+        compose.onNodeWithText("Спробувати ще раз").performScrollTo().assertIsDisplayed()
+        assertEquals(1, vm.historyState.value.size)
+
+        send("Другий день кашляю, дихати можу нормально, травми не було.")
+        waitForSuccess(2)
+        val second = vm.uiState.value as SymptomUiState.Success
+        assertEquals("респіраторне", second.result.category)
+        assertNotEquals(first.analysisId, second.analysisId)
+        compose.onAllNodesWithText(second.result.explanation)[0].performScrollTo().assertIsDisplayed()
+        assertEquals(2, api.realCalls)
+        val evidence = org.json.JSONObject().put("date", "2026-10-20").put("all_six_passed", true)
+            .put("empty", "INVALID_INPUT; no API call")
+            .put("backend_unavailable", "Controlled IOException; loading ended, retry shown")
+            .put("success", first.result.category)
+            .put("loading", "Observed while gated, then released to real FastAPI/Groq")
+            .put("ai_error", "Controlled HTTP 503 at API boundary; SERVER and retry")
+            .put("invalid_json", "Controlled malformed JSON parsed by Gson; " + malformedError.reason)
+            .put("repeat", "New real result in same ViewModel/session: " + second.result.category)
+            .put("real_groq_calls", api.realCalls).put("request_id", api.lastRequestId)
+        File(target.cacheDir, "lab2-phone-scenario.json").writeText(evidence.toString(2))
+    }
+
     private fun save(name: String, historyDialog: Boolean = false) {
         compose.waitForIdle()
         val root = if (historyDialog) compose.onNode(isRoot() and hasAnyDescendant(hasText("Збережений результат")))
@@ -237,8 +294,18 @@ class Lab5PhoneScenarioTest {
         @Volatile var gate: CompletableDeferred<Unit>? = null
         @Volatile var realCalls = 0
         @Volatile var lastRequestId: String? = null
+        @Volatile var errorStatus: Int? = null
+        @Volatile var malformedNext = false
         override suspend fun analyzeSymptom(request: SymptomRequest): Response<SymptomResponse> {
             if (failNext) { failNext = false; throw IOException("Controlled lab5 network failure") }
+            errorStatus?.let { code ->
+                errorStatus = null
+                return Response.error(code, "{\"detail\":\"AI-сервіс тимчасово недоступний\"}".toResponseBody())
+            }
+            if (malformedNext) {
+                malformedNext = false
+                return Response.success(com.google.gson.Gson().fromJson("{", SymptomResponse::class.java))
+            }
             gate?.await()
             realCalls++
             return real.analyzeSymptom(request).also { lastRequestId = it.headers()["X-Request-ID"] }

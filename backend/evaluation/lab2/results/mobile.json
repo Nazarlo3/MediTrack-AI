@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-20",
+  "all_six_passed": true,
+  "empty": "INVALID_INPUT; no API call",
+  "backend_unavailable": "Controlled IOException; loading ended, retry shown",
+  "success": "загальне нездужання",
+  "loading": "Observed while gated, then released to real FastAPI/Groq",
+  "ai_error": "Controlled HTTP 503 at API boundary; SERVER and retry",
+  "invalid_json": "Controlled malformed JSON parsed by Gson; UNEXPECTED",
+  "repeat": "New real result in same ViewModel/session: респіраторне",
+  "real_groq_calls": 2,
+  "request_id": "ecad8d5b92f941fbbc711a7b35bcb423",
+  "device": {
+    "model": "23030RAC7Y",
+    "android": "15",
+    "versionName": "0.3",
+    "versionCode": "3",
+    "mainApkUnchanged": true,
+    "testApkSha256": "5345cf010a94f2dc3c37bf46dbfab25368fb4d885a07bcf17633c9689f8b2a86"
+  },
+  "preservation": {
+    "originalFiles": 65,
+    "changedFiles": 0,
+    "newFiles": 0,
+    "testPreferencesLeft": 0,
+    "userDataUnchanged": true
+  },
+  "duration_seconds": 9.705,
+  "method": "Current debug UI/repository; real success/repeat, controlled failures at API boundary; local FastAPI, not Render"
+}

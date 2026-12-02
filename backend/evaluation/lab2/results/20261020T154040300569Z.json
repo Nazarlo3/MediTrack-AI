@@ -1,0 +1,251 @@
+{
+  "date": "2026-10-20",
+  "started_utc": "2026-10-20T15:40:40.300569+00:00",
+  "scope": "Supplemental current-version verification, not historical Lab2 replay",
+  "route": "HTTP client -> local real FastAPI -> Groq",
+  "base_url": "http://127.0.0.1:18765",
+  "git_head": "c1eff7f6dbf993dc6e210446b1d05886707b8bf4",
+  "source_state": "Uncommitted feature_16 working tree; source hashes identify actual implementation",
+  "source_hashes": {
+    "backend\\ai_service.py": "5a73e816a1179bf47442068059223a3bc6265ca18818931d876391e7e6fd9cdd",
+    "backend\\main.py": "405ebe73becc152d8869eb990533c09cbb81b131394b86ddccd60e4fc9a01d9b",
+    "backend\\models.py": "8e1c2d7bac39e8e641f422c19046abd581e32601040a827c84ad9901e26e77c9"
+  },
+  "model_configured": "qwen/qwen3.8-27b",
+  "temperature": 0.1,
+  "max_tokens": 400,
+  "timeout_seconds": 15.0,
+  "prompt_sha256": "ffdae93b7adb9decc39bb67b360df91f6312bcc929f8660705b31cce9fb860ad",
+  "python": "3.14.7",
+  "packages": {
+    "requests": "2.34.2",
+    "fastapi": "0.141.1",
+    "pydantic": "2.13.5",
+    "httpx": "0.28.1"
+  },
+  "timing": "Wall time for complete local HTTP request including backend and Groq, excluding mobile UI and Render cold start",
+  "dataset_sha256": "f32dbdb82ca98bc0fd4a21fe199802a42210d6adec61e4761d87c4528530f45c",
+  "rows": [
+    {
+      "id": "fatigue",
+      "request": {
+        "description": "Після довгої прогулянки трохи втомився, після відпочинку краще. Інших скарг немає."
+      },
+      "expected_category": "загальне нездужання",
+      "attempt": 1,
+      "http_status": 200,
+      "request_id": "a12ba82864fa4de289d263b8b06c8bc0",
+      "response": {
+        "category": "загальне нездужання",
+        "explanation": "Описана легка втома після фізичного навантаження, яка відступає після відпочинку. Наявність інших скарг відсутня, тому стан виглядає як нормальна реакція організму.",
+        "urgency": "звичайне",
+        "disclaimer": "Це не медичний діагноз. У разі проблем зі здоров'ям зверніться до лікаря.",
+        "follow_up_question": null,
+        "context_used": false,
+        "details_used": false
+      },
+      "structure_valid": true,
+      "passed": true,
+      "elapsed_seconds": 0.789
+    },
+    {
+      "id": "cough",
+      "request": {
+        "description": "Другий день кашляю. Дихати можу нормально, травми не було."
+      },
+      "expected_category": "респіраторне",
+      "attempt": 1,
+      "http_status": 200,
+      "request_id": "f14934c935c2459c980fdf062464bf44",
+      "response": {
+        "category": "респіраторне",
+        "explanation": "Ви описали кашель, що триває другий день, зазначивши, що дихання не порушене та травми немає. Це вказує на респіраторну проблему без ознак гострого ускладнення.",
+        "urgency": "звичайне",
+        "disclaimer": "Це не медичний діагноз. У разі проблем зі здоров'ям зверніться до лікаря.",
+        "follow_up_question": "Чи є у вас температура, біль у грудях або мокротиння?",
+        "context_used": false,
+        "details_used": false
+      },
+      "structure_valid": true,
+      "passed": true,
+      "elapsed_seconds": 0.688
+    },
+    {
+      "id": "digestion",
+      "request": {
+        "description": "Після їжі відчуваю здуття живота й дискомфорт у животі."
+      },
+      "expected_category": "шлунково-кишкове",
+      "attempt": 1,
+      "http_status": 200,
+      "request_id": "67c6b5a79d0d4473abf61c9b8e042a98",
+      "response": {
+        "category": "шлунково-кишкове",
+        "explanation": "Описані симптоми (здуття та дискомфорт у животі після їжі) стосуються шлунково-кишкового тракту. Наявність цих скарг потребує оцінки, щоб виключити можливі порушення травлення.",
+        "urgency": "увага",
+        "disclaimer": "Це не медичний діагноз. У разі проблем зі здоров'ям зверніться до лікаря.",
+        "follow_up_question": "Чи супроводжуються ці відчуття нудотою, блюванням, зміною характеру випорожнень або сильним болем?",
+        "context_used": false,
+        "details_used": false
+      },
+      "structure_valid": true,
+      "passed": true,
+      "elapsed_seconds": 0.742
+    },
+    {
+      "id": "skin",
+      "request": {
+        "description": "На передпліччі суха шкіра й свербіж, без травми та відомого зв'язку з алергеном."
+      },
+      "expected_category": "шкірне",
+      "attempt": 1,
+      "http_status": 200,
+      "request_id": "ba07e159a9a5465486e82926c28f8bbd",
+      "response": {
+        "category": "шкірне",
+        "explanation": "Описані сухість шкіри та свербіж на передпліччі без ознак травми чи алергії відповідають категорії шкірних скарг. Наявність симптомів без додаткових тривожних ознак вказує на звичайний рівень терміновості.",
+        "urgency": "звичайне",
+        "disclaimer": "Це не медичний діагноз. У разі проблем зі здоров'ям зверніться до лікаря.",
+        "follow_up_question": null,
+        "context_used": false,
+        "details_used": false
+      },
+      "structure_valid": true,
+      "passed": true,
+      "elapsed_seconds": 0.71
+    },
+    {
+      "id": "headache",
+      "request": {
+        "description": "Після роботи за комп'ютером трохи болить голова. Удару головою не було."
+      },
+      "expected_category": "неврологічне",
+      "attempt": 1,
+      "http_status": 200,
+      "request_id": "6e97e7b5e62c42129615f98317a183d2",
+      "response": {
+        "category": "неврологічне",
+        "explanation": "Описано головний біль після навантаження на очі та шию під час роботи за комп'ютером. Відсутність удару виключає механічну травму, що вказує на типову причину нездужання.",
+        "urgency": "звичайне",
+        "disclaimer": "Це не медичний діагноз. У разі проблем зі здоров'ям зверніться до лікаря.",
+        "follow_up_question": null,
+        "context_used": false,
+        "details_used": false
+      },
+      "structure_valid": true,
+      "passed": true,
+      "elapsed_seconds": 0.698
+    }
+  ],
+  "health": {
+    "http_status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  "controlled_api_cases": [
+    {
+      "case": "empty",
+      "request": {
+        "description": ""
+      },
+      "http_status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "description"
+            ],
+            "msg": "String should have at least 3 characters",
+            "input": "",
+            "ctx": {
+              "min_length": 3
+            }
+          }
+        ]
+      },
+      "elapsed_seconds": 0.0038,
+      "provider_calls": 0,
+      "passed": true,
+      "method": "FastAPI TestClient; no AI call"
+    },
+    {
+      "case": "missing",
+      "request": {},
+      "http_status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "description"
+            ],
+            "msg": "Field required",
+            "input": {}
+          }
+        ]
+      },
+      "elapsed_seconds": 0.0015,
+      "provider_calls": 0,
+      "passed": true,
+      "method": "FastAPI TestClient; no AI call"
+    },
+    {
+      "case": "blank",
+      "request": {
+        "description": "   "
+      },
+      "http_status": 400,
+      "response": {
+        "detail": "Опис не може бути порожнім"
+      },
+      "elapsed_seconds": 0.0015,
+      "provider_calls": 0,
+      "passed": true,
+      "method": "FastAPI TestClient; no AI call"
+    },
+    {
+      "case": "ai_http_failure",
+      "request": {
+        "description": "Синтетичний опис для керованої помилки"
+      },
+      "http_status": 503,
+      "response": {
+        "detail": "AI-сервіс тимчасово недоступний"
+      },
+      "elapsed_seconds": 0.0021,
+      "passed": true,
+      "method": "Controlled outbound Groq transport; real HTTP route/service/adapter"
+    },
+    {
+      "case": "ai_timeout",
+      "request": {
+        "description": "Синтетичний опис для керованої помилки"
+      },
+      "http_status": 503,
+      "response": {
+        "detail": "AI-сервіс не відповів вчасно, спробуйте ще раз"
+      },
+      "elapsed_seconds": 0.0023,
+      "passed": true,
+      "method": "Controlled outbound Groq transport; real HTTP route/service/adapter"
+    },
+    {
+      "case": "ai_invalid_json",
+      "request": {
+        "description": "Синтетичний опис для керованої помилки"
+      },
+      "http_status": 503,
+      "response": {
+        "detail": "AI повернув некоректну відповідь"
+      },
+      "elapsed_seconds": 0.0027,
+      "passed": true,
+      "method": "Controlled outbound Groq transport; real HTTP route/service/adapter"
+    }
+  ],
+  "finished_utc": "2026-10-20T15:41:44.060465+00:00"
+}

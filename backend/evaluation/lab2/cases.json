@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-20",
+  "provenance": "Fresh supplemental verification of the MVP description-only scenario, not historical Lab2 evidence. Synthetic inputs and engineering category expectations, not clinical labels.",
+  "cases": [
+    {"id":"fatigue","description":"Після довгої прогулянки трохи втомився, після відпочинку краще. Інших скарг немає.","expected_category":"загальне нездужання"},
+    {"id":"cough","description":"Другий день кашляю. Дихати можу нормально, травми не було.","expected_category":"респіраторне"},
+    {"id":"digestion","description":"Після їжі відчуваю здуття живота й дискомфорт у животі.","expected_category":"шлунково-кишкове"},
+    {"id":"skin","description":"На передпліччі суха шкіра й свербіж, без травми та відомого зв'язку з алергеном.","expected_category":"шкірне"},
+    {"id":"headache","description":"Після роботи за комп'ютером трохи болить голова. Удару головою не було.","expected_category":"неврологічне"}
+  ]
+}
