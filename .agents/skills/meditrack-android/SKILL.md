@@ -5,7 +5,7 @@ description: Розвивати Android-клієнт MediTrack AI та пере�
 
 # Android у MediTrack
 
-Це локальна адаптація, не офіційна skill Google. Рекомендації та перевірені розбіжності: [docs/android-guidelines.md](../../../docs/android-guidelines.md). Відносні шляхи нижче — від кореня репозиторію.
+Це локальна адаптація, не офіційна skill Google. Рекомендації та перевірені розбіжності: [docs/guides/android-guidelines.md](../../../docs/guides/android-guidelines.md). Відносні шляхи нижче — від кореня репозиторію.
 
 ## Вибір потрібного контексту
 

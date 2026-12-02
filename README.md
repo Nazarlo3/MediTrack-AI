@@ -14,7 +14,7 @@ MediTrack AI — навчальний Android-застосунок для обл
 [![Перевірки Android і backend](https://github.com/Nazarlo3/MediTrack-AI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Nazarlo3/MediTrack-AI/actions/workflows/ci.yml)
 [![Android 10 і новіші](https://img.shields.io/badge/Android-10%2B-3DDC84)](#встановлення)
 
-[Релізи](https://github.com/Nazarlo3/MediTrack-AI/releases) · [Документація](docs/)
+[Релізи](https://github.com/Nazarlo3/MediTrack-AI/releases) · [Документація](docs/README.md) · [Матеріали для оцінювання](docs/evaluation.md)
 
 ## Можливості
 
@@ -37,7 +37,7 @@ MediTrack AI — навчальний Android-застосунок для обл
 
 Завантажте підписаний APK із Releases і відкрийте його на пристрої з Android 10 або новішим. За потреби дозвольте встановлення з джерела, через яке відкриваєте файл. Офіційний APK 0.5.1 має той самий підпис, що й 0.5. Якщо встановлено збірку з іншим підписом, спочатку ознайомтеся з [приміткою про сумісність](docs/guides/development.md#підпис-release).
 
-AI-аналіз потребує інтернету та надсилає введений опис на сервер. Історію можна переглядати без мережі. Перемикач «Допомагати покращувати AI» керує окремим збереженням нових звернень для оцінювання в Google Sheets. Початково він увімкнений. [Як обробляються дані](docs/data-collection.md).
+AI-аналіз потребує інтернету та надсилає введений опис на сервер. Історію можна переглядати без мережі. Перемикач «Допомагати покращувати AI» керує окремим збереженням нових звернень для оцінювання в Google Sheets. Початково він увімкнений. [Як обробляються дані](docs/ai/data-collection.md).
 
 > Застосунок призначений для навчальної демонстрації. Результат AI не є діагнозом і не замінює консультацію лікаря.
 
@@ -59,6 +59,6 @@ flowchart LR
 | `docs/` | Архітектура, API та перевірки |
 | `.github/` | CI та шаблони для учасників |
 
-- [Огляд проєкту](docs/project-overview.md) · [Архітектура](docs/architecture.md) · [API](docs/api-contract.md).
-- [Відомі обмеження](docs/known-limitations.md) · [Перевірки](docs/testing.md).
+- [Огляд проєкту](docs/project/project-overview.md) · [Архітектура](docs/architecture/architecture.md) · [API](docs/architecture/api-contract.md).
+- [Відомі обмеження](docs/project/known-limitations.md) · [Перевірки](docs/testing/testing.md).
 - [Повідомити про помилку](https://github.com/Nazarlo3/MediTrack-AI/issues/new/choose) · [Запропонувати зміни](.github/CONTRIBUTING.md) · [Приватно повідомити про вразливість](SECURITY.md).

@@ -19,7 +19,7 @@ $env:AI_PROVIDER = 'fake'
 
 Відкрийте `http://127.0.0.1:18765/docs` для перегляду OpenAPI або `http://127.0.0.1:18765/health` для перевірки сервера. `AI_PROVIDER=fake` повертає синтетичні результати. Для демонстрації контрольованої HTTP 503 можна задати `FAKE_PROVIDER_ERROR=true` перед запуском і прибрати цю змінну після перевірки.
 
-Для справжнього аналізу скопіюйте [зразок конфігурації](../../backend/.env.example) у `backend/.env`, заповніть власний `GROQ_API_KEY` та виберіть `AI_PROVIDER=groq`. Якщо в оболонці задано `AI_PROVIDER=fake`, приберіть це значення або змініть його на `groq`: змінні процесу мають пріоритет над `.env`. Ключі зберігайте лише локально або в середовищі сервера. [Конфігурація збору даних](../data-collection.md).
+Для справжнього аналізу скопіюйте [зразок конфігурації](../../backend/.env.example) у `backend/.env`, заповніть власний `GROQ_API_KEY` та виберіть `AI_PROVIDER=groq`. Якщо в оболонці задано `AI_PROVIDER=fake`, приберіть це значення або змініть його на `groq`: змінні процесу мають пріоритет над `.env`. Ключі зберігайте лише локально або в середовищі сервера. [Конфігурація збору даних](../ai/data-collection.md).
 
 ## Підключення Android до локального API
 
@@ -33,7 +33,7 @@ adb reverse tcp:18765 tcp:18765
 
 На стандартному Android Emulator використовуйте `http://10.0.2.2:18765/` без `adb reverse`. Для телефона й ПК в одній приватній мережі можна запустити сервер із `--host 0.0.0.0` і вказати IP ПК. `meditrack.backendUrl` приймає адресу серверу з кінцевим `/` і застосовується при збірці debug. Release використовує HTTPS Render.
 
-Після демонстрації приберіть тестове перенаправлення командою `adb reverse --remove tcp:18765`. Використовуйте синтетичні описи симптомів. [Протокол інтеграційних перевірок ЛР7](../impl/feature_22/verification.md).
+Після демонстрації приберіть тестове перенаправлення командою `adb reverse --remove tcp:18765`. Використовуйте синтетичні описи симптомів. [Протокол інтеграційних перевірок ЛР7](../impl/archive/feature_22/verification.md).
 
 ## Перевірки
 
@@ -42,7 +42,7 @@ adb reverse tcp:18765 tcp:18765
 .\.venv\Scripts\python.exe -B -m unittest discover -s backend/tests
 ```
 
-У Linux/macOS використовуйте `./gradlew` і `.venv/bin/python`. CI запускає Android і backend окремими завданнями. [Опис тестів](../testing.md) · [GitHub Actions](https://github.com/Nazarlo3/MediTrack-AI/actions/workflows/ci.yml).
+У Linux/macOS використовуйте `./gradlew` і `.venv/bin/python`. CI запускає Android і backend окремими завданнями. [Опис тестів](../testing/testing.md) · [GitHub Actions](https://github.com/Nazarlo3/MediTrack-AI/actions/workflows/ci.yml).
 
 ## Підпис release
 

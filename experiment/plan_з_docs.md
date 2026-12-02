@@ -4,10 +4,10 @@
 Папка `docs/` **знайдена** у репозиторії (`C:/Users/Nazar/AndroidStudioProjects/MediTrackAI/docs`).
 
 Прочитані файли з `docs/`, які стосуються цієї функції:
-- `docs/api-contract.md` (контракт API запиту та відповіді)
-- `docs/requirements.md` (вимоги та функціональні критерії)
-- `docs/ai-component.md` (конфігурація AI та системний промпт)
-- `docs/architecture.md` (опис архітектури mobile -> backend -> AI)
+- `docs/architecture/api-contract.md` (контракт API запиту та відповіді)
+- `docs/project/requirements.md` (вимоги та функціональні критерії)
+- `docs/ai/ai-component.md` (конфігурація AI та системний промпт)
+- `docs/architecture/architecture.md` (опис архітектури mobile -> backend -> AI)
 
 ---
 
@@ -96,10 +96,10 @@
 10. `app/src/main/java/com/example/meditrackai/ui/SymptomViewModel.kt:45-75`: Збереження історії у SharedPreferences ("meditrack_prefs", ключ "symptom_history") у вигляді JSON-масиву `SymptomHistoryItem`.
 11. `app/src/main/java/com/example/meditrackai/ui/SymptomCheckScreen.kt:169-217`: `SymptomInputSection` відображає лише одне поле `OutlinedTextField` для опису симптому.
 12. `app/src/main/java/com/example/meditrackai/ui/SymptomCheckScreen.kt:319-383`: `HistoryCardItem` показує опис, час, категорію, рівень терміновості та пояснення, але не відображає тривалість симптому.
-13. `docs/api-contract.md:21-25`: Поточний контракт API передбачає тіло запиту `{"description": "болить голова і нудить"}`.
-14. `docs/requirements.md:19-21`: У вимогах описана функціональність терміновості та історії.
-15. `docs/ai-component.md:8-12`: AI компонент використовує Groq Cloud API з моделлю `qwen/qwen3.8-27b`.
-16. `docs/architecture.md:5-27`: Архітектура описує потік Mobile (Compose -> ViewModel -> Retrofit) -> Backend (FastAPI -> Pydantic -> ai_service) -> Groq API.
+13. `docs/architecture/api-contract.md:21-25`: Поточний контракт API передбачає тіло запиту `{"description": "болить голова і нудить"}`.
+14. `docs/project/requirements.md:19-21`: У вимогах описана функціональність терміновості та історії.
+15. `docs/ai/ai-component.md:8-12`: AI компонент використовує Groq Cloud API з моделлю `qwen/qwen3.8-27b`.
+16. `docs/architecture/architecture.md:5-27`: Архітектура описує потік Mobile (Compose -> ViewModel -> Retrofit) -> Backend (FastAPI -> Pydantic -> ai_service) -> Groq API.
 
 ### Список припущень (Assumptions):
 1. **Припущення:** Поле `duration_days` на бекенді має бути оголошене як `Optional[int] = Field(default=None, ge=1, le=30)`, щоб забезпечити повну зворотну сумісність.

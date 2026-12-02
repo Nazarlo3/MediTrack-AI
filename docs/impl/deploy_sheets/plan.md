@@ -8,4 +8,4 @@
 4. Після перевірки відібраних змін створити commit/push для розгортання на main, звірити успішний deploy і контракт.
 5. Реальний синтетичний AI-запит зі згодою 2 → Google → власне видалення. Телефон через ADB: install -r без видалення/очищення; перевірка нового діалогу та роботи без ноутбука/adb reverse.
 
-Початковий HEAD 90a13ae. Невідібране: .idea, старі матеріали/тести ЛР2–3, змінений Lab5PhoneScenarioTest.kt, docs/testing.md, Prompts, experiment/comparison.md. various files/.artifacts/ключі/підпис не публікувати.
+Початковий HEAD 90a13ae. Невідібране: .idea, старі матеріали/тести ЛР2–3, змінений Lab5PhoneScenarioTest.kt, docs/testing/testing.md, Prompts, experiment/comparison.md. various files/.artifacts/ключі/підпис не публікувати.

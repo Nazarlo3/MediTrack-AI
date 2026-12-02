@@ -1,0 +1,20 @@
+{
+  "started_at_utc": "2026-10-20T16:18:46.404582+00:00",
+  "command": [
+    "C:\\Users\\Nazar\\AndroidStudioProjects\\MediTrackAI\\.artifacts\\lab5-venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "backend/tests",
+    "-p",
+    "test_lab3_urgency_regression.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "C:\\Users\\Nazar\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n  from starlette.testclient import TestClient as TestClient  # noqa\ntest_invalid_or_missing_urgency_is_503_without_silent_normal_fallback (test_lab3_urgency_regression.Lab3UrgencyRegressionTests.test_invalid_or_missing_urgency_is_503_without_silent_normal_fallback) ... WARNING:meditrack.ai:groq_invalid_response request_id=17c8dc7e5f3247a7b95f02237f52df98\nWARNING:meditrack.api:analysis_failed request_id=17c8dc7e5f3247a7b95f02237f52df98 kind=InvalidProviderResponseError\nINFO:meditrack.http:request_finished request_id=17c8dc7e5f3247a7b95f02237f52df98 method=POST status=503\nINFO:httpx:HTTP Request: POST http://testserver/analyze-symptom \"HTTP/1.1 503 Service Unavailable\"\nWARNING:meditrack.ai:groq_invalid_response request_id=7b839e5f91604b06a6804d68a8e6b2b6\nWARNING:meditrack.api:analysis_failed request_id=7b839e5f91604b06a6804d68a8e6b2b6 kind=InvalidProviderResponseError\nINFO:meditrack.http:request_finished request_id=7b839e5f91604b06a6804d68a8e6b2b6 method=POST status=503\nINFO:httpx:HTTP Request: POST http://testserver/analyze-symptom \"HTTP/1.1 503 Service Unavailable\"\nok\ntest_legacy_description_preserves_all_three_urgency_levels_over_http (test_lab3_urgency_regression.Lab3UrgencyRegressionTests.test_legacy_description_preserves_all_three_urgency_levels_over_http) ... INFO:meditrack.http:request_finished request_id=43ce324583494c1b8dec2929b7b4c277 method=POST status=200\nINFO:httpx:HTTP Request: POST http://testserver/analyze-symptom \"HTTP/1.1 200 OK\"\nINFO:meditrack.http:request_finished request_id=61039ed0f6284abca859112ada4f61d0 method=POST status=200\nINFO:httpx:HTTP Request: POST http://testserver/analyze-symptom \"HTTP/1.1 200 OK\"\nINFO:meditrack.http:request_finished request_id=813b870e1fd64d8dbc0f1f69927f7cf0 method=POST status=200\nINFO:httpx:HTTP Request: POST http://testserver/analyze-symptom \"HTTP/1.1 200 OK\"\nok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.039s\n\nOK\n",
+  "external_ai": false,
+  "new_dependencies": false
+}

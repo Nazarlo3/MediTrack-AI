@@ -14,7 +14,7 @@ MediTrack AI is an educational Android app for tracking medications and setting 
 [![Android and backend checks](https://github.com/Nazarlo3/MediTrack-AI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Nazarlo3/MediTrack-AI/actions/workflows/ci.yml)
 [![Android 10 and later](https://img.shields.io/badge/Android-10%2B-3DDC84)](#installation)
 
-[Releases](https://github.com/Nazarlo3/MediTrack-AI/releases) · [Documentation in Ukrainian](docs/)
+[Releases](https://github.com/Nazarlo3/MediTrack-AI/releases) · [Documentation in Ukrainian](docs/README.md) · [Lab evidence in Ukrainian](docs/evaluation.md)
 
 ## Features
 
@@ -37,7 +37,7 @@ The screenshots use synthetic data.
 
 Download the signed APK from Releases and open it on a device running Android 10 or later. Allow installation from the app you use to open the file if Android prompts you. The official 0.5.1 APK uses the same signing key as 0.5. If your installed build uses a different key, see the [signing compatibility note](docs/guides/development.md#підпис-release).
 
-AI analysis requires an internet connection and sends your description to the server. You can view history offline. The **Help improve AI** setting controls whether new submissions are also stored in Google Sheets for evaluation. It is on by default. [How data is handled](docs/data-collection.md).
+AI analysis requires an internet connection and sends your description to the server. You can view history offline. The **Help improve AI** setting controls whether new submissions are also stored in Google Sheets for evaluation. It is on by default. [How data is handled](docs/ai/data-collection.md).
 
 > This app is intended for educational demonstrations. AI results are not a medical diagnosis or a substitute for professional medical advice.
 
@@ -59,6 +59,6 @@ flowchart LR
 | `docs/` | Architecture, API and testing |
 | `.github/` | CI and contribution templates |
 
-- [Project overview](docs/project-overview.md) · [Architecture](docs/architecture.md) · [API](docs/api-contract.md).
-- [Known limitations](docs/known-limitations.md) · [Tests](docs/testing.md).
+- [Project overview](docs/project/project-overview.md) · [Architecture](docs/architecture/architecture.md) · [API](docs/architecture/api-contract.md).
+- [Known limitations](docs/project/known-limitations.md) · [Tests](docs/testing/testing.md).
 - [Report a bug](https://github.com/Nazarlo3/MediTrack-AI/issues/new/choose) · [Contribute](.github/CONTRIBUTING.md) · [Report a vulnerability privately](SECURITY.md).
